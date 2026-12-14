@@ -79,6 +79,7 @@ def widget_config(request, site_id: str):
           if line.strip()
       ],
       "disclaimer": tenant.widget_disclaimer,
+      "launcherLabel": tenant.launcher_label,
       "whatsappUrl": tenant.whatsapp_url,
       "messengerUrl": tenant.messenger_url,
   }

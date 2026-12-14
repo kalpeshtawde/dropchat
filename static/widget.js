@@ -24,6 +24,7 @@
     welcomeMessage: "Hi! How can I help you today?",
     suggestions: [],
     disclaimer: "",
+    launcherLabel: "",
     whatsappUrl: "",
     messengerUrl: "",
   };
@@ -70,8 +71,25 @@
     shadow.innerHTML = `
       <style>
         * { box-sizing: border-box; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-        .dc-launcher {
+        .dc-launcher-wrap {
           position: fixed; bottom: 22px; right: 22px; z-index: 2147483000;
+          display: flex; align-items: center; gap: 10px;
+        }
+        .dc-launcher-pill {
+          border: none; background: #fff; color: #0F1F4D; cursor: pointer;
+          font-size: 17px; font-weight: 600; letter-spacing: -0.2px;
+          padding: 17px 26px; border-radius: 999px; white-space: nowrap;
+          box-shadow: 0 12px 30px rgba(15,31,77,0.16), 0 2px 6px rgba(15,31,77,0.08);
+          transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .dc-launcher-pill:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 16px 36px rgba(15,31,77,0.20), 0 2px 6px rgba(15,31,77,0.08);
+        }
+        .dc-launcher-wrap.open .dc-launcher-pill { display: none; }
+
+        .dc-launcher {
+          position: relative; flex: 0 0 auto;
           width: 62px; height: 62px; border-radius: 50%; border: none;
           background: ${primary}; color: #fff; cursor: pointer;
           box-shadow: 0 10px 28px rgba(15,31,77,0.28);
@@ -80,6 +98,13 @@
         }
         .dc-launcher:hover { transform: scale(1.05); }
         .dc-launcher svg { width: 26px; height: 26px; }
+        .dc-dot {
+          position: absolute; right: 1px; bottom: 1px;
+          width: 15px; height: 15px; border-radius: 50%;
+          background: #10B981; border: 2.5px solid #fff;
+        }
+        .dc-launcher-wrap.open .dc-dot { display: none; }
+        @media (max-width: 460px) { .dc-launcher-pill { display: none; } }
 
         .dc-window {
           position: fixed; bottom: 96px; right: 22px; z-index: 2147483000;
@@ -222,11 +247,20 @@
         </div>
       </div>
 
-      <button class="dc-launcher" id="dcLauncher" aria-label="Open chat">${ICON_CHAT}</button>
+      <div class="dc-launcher-wrap" id="dcLauncherWrap">
+        ${config.launcherLabel ? `<button class="dc-launcher-pill" id="dcLauncherPill" type="button">${esc(config.launcherLabel)}</button>` : ""}
+        <button class="dc-launcher" id="dcLauncher" aria-label="Open chat">
+          <span id="dcLauncherIcon">${ICON_CHAT}</span>
+          <span class="dc-dot" aria-hidden="true"></span>
+        </button>
+      </div>
     `;
 
     const win = shadow.getElementById("dcWindow");
+    const launcherWrap = shadow.getElementById("dcLauncherWrap");
     const launcher = shadow.getElementById("dcLauncher");
+    const launcherPill = shadow.getElementById("dcLauncherPill");
+    const launcherIcon = shadow.getElementById("dcLauncherIcon");
     const closeBtn = shadow.getElementById("dcClose");
     const msgBox = shadow.getElementById("dcMessages");
     const form = shadow.getElementById("dcForm");
@@ -268,15 +302,19 @@
     renderSuggestions();
 
     function setLauncher(open) {
-      launcher.innerHTML = open ? ICON_CLOSE : ICON_CHAT;
+      launcherWrap.classList.toggle("open", open);
+      launcherIcon.innerHTML = open ? ICON_CLOSE : ICON_CHAT;
       launcher.setAttribute("aria-label", open ? "Close chat" : "Open chat");
     }
 
-    launcher.addEventListener("click", () => {
+    function toggleWindow() {
       const open = win.classList.toggle("open");
       setLauncher(open);
       if (open) input.focus();
-    });
+    }
+
+    launcher.addEventListener("click", toggleWindow);
+    if (launcherPill) launcherPill.addEventListener("click", toggleWindow);
 
     closeBtn.addEventListener("click", () => {
       win.classList.remove("open");

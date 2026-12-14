@@ -47,6 +47,7 @@ class TenantAdmin(admin.ModelAdmin):
                   "widget_header_color",
                   "widget_suggestions",
                   "widget_disclaimer",
+                  "launcher_label",
                   "whatsapp_url",
                   "messenger_url",
               )

@@ -55,6 +55,11 @@ class Tenant(models.Model):
       blank=True,
       help_text="Small note under the input box",
   )
+  launcher_label = models.CharField(
+      max_length=60,
+      blank=True,
+      help_text="Text on the closed launcher pill (blank shows the icon only)",
+  )
   whatsapp_url = models.URLField(
       blank=True, help_text="Optional WhatsApp handoff link"
   )
