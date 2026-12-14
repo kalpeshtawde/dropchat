@@ -6,5 +6,3 @@
 __pycache__
 *.py[cod]
 staticfiles
-
-site

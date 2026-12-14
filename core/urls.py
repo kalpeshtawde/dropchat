@@ -2,7 +2,8 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("", views.demo_page, name="demo_page"),
+    path("", views.landing_page, name="landing_page"),
+    path("preview", views.demo_page, name="demo_page"),
     path(
         "api/v1/widget/<str:site_id>/config/",
         views.widget_config,

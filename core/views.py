@@ -1,5 +1,7 @@
 import json
+from pathlib import Path
 from urllib.parse import urlparse
+from django.conf import settings
 from django.core.cache import cache
 from django.db.models import F
 from django.http import HttpResponse, JsonResponse
@@ -146,6 +148,12 @@ def chat_endpoint(request, site_id: str):
   )
 
   return _cors_response(JsonResponse({"reply": reply_text}), request)
+
+
+@require_GET
+def landing_page(request):
+  path = Path(settings.BASE_DIR) / "site" / "index.html"
+  return HttpResponse(path.read_text(encoding="utf-8"))
 
 
 @require_GET
