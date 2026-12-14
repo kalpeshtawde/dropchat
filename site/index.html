@@ -311,7 +311,7 @@
 
       <!-- Actions -->
       <div class="flex items-center gap-2.5">
-        <button type="button" data-open-booking class="btn-cta-lift bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[14.5px] px-5 py-2.5 rounded-full shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]">
+        <button type="button" data-open-booking class="hidden sm:inline-flex items-center justify-center whitespace-nowrap btn-cta-lift bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[14.5px] px-5 py-2.5 rounded-full shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]">
           Book a demo
         </button>
 
@@ -337,6 +337,7 @@
       <a href="#lead-capture" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">Lead capture</a>
       <a href="#training" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">Training</a>
       <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">Pricing</a>
+      <button type="button" data-open-booking class="w-full mt-2 bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[15px] px-5 py-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]">Book a demo</button>
     </div>
   </header>
 
@@ -442,7 +443,7 @@
                   <!-- Footer -->
                   <div class="bg-white px-4 pt-2.5 pb-3 border-t border-[#E9EEF5] shrink-0">
                     <div class="flex items-center justify-between gap-2 mb-2.5">
-                      <span class="text-[12.5px] text-[#94A3B8]">Prefer to chat directly?</span>
+                      <span class="hidden sm:inline text-[12.5px] text-[#94A3B8]">Prefer to chat directly?</span>
                       <div class="flex items-center gap-1.5">
                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E9F9F0] text-[#12A150] text-[12px] font-semibold">
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.11L2 22l5.04-1.48A9.94 9.94 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
@@ -705,7 +706,7 @@
               <div class="bg-white px-4 pt-[10px] pb-[12px] border-t border-[#E9EEF5] shrink-0">
                 <!-- Direct chat handoff row -->
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="text-[12.5px] text-[#94A3B8]">Prefer to chat directly?</span>
+                  <span class="hidden sm:inline text-[12.5px] text-[#94A3B8]">Prefer to chat directly?</span>
                   <div class="flex items-center gap-1.5">
                     <button type="button" data-handoff="WhatsApp" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E9F9F0] text-[#12A150] hover:brightness-95 text-[12px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12A150]">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.11L2 22l5.04-1.48A9.94 9.94 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
@@ -1735,7 +1736,7 @@
         });
 
         messagesContainer.appendChild(chipsWrap);
-        scrollChatToBottom();
+        if (messagesContainer) messagesContainer.scrollTop = 0;
       }
 
       function recordLeadInAdminMock(rawContactText) {
