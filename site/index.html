@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropChat by Isha Systems — AI Website Assistant for Small Businesses</title>
+  <meta name="description" content="DropChat is an AI chat assistant trained on your services, prices, hours and policies. Answers visitors instantly, stays on-script, and captures leads." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F1F4D',
+              dark: '#0A1638',
+              light: '#1B3170',
+            },
+            brand: {
+              DEFAULT: '#EA580C',
+              hover: '#C2410C',
+              soft: '#FFF7ED',
+            },
+            surface: '#F7F9FC',
+            ink: '#0F172A',
+            muted: '#64748B',
+            subtle: '#94A3B8',
+            whatsapp: {
+              text: '#12A150',
+              bg: '#E9F9F0',
+            },
+            messenger: {
+              text: '#1877F2',
+              bg: '#E9F2FF',
+            }
+          },
+          boxShadow: {
+            widget: '0 24px 60px rgba(15, 31, 77, 0.20)',
+            card: '0 4px 24px rgba(15, 31, 77, 0.05)',
+            launcher: '0 12px 32px rgba(15, 31, 77, 0.16)',
+          },
+          borderRadius: {
+            card: '18px',
+            bubble: '16px',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F9FC;
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .heading-tight {
+      letter-spacing: -0.02em;
+    }
+
+    /* Chat Window Exact Specs */
+    .chat-window-shell {
+      width: 392px;
+      max-width: calc(100vw - 16px);
+      height: 580px;
+      border-radius: 18px;
+      border: 1px solid #E9EEF5;
+      box-shadow: 0 24px 60px rgba(15, 31, 77, 0.20);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-input-field {
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14.5px;
+      color: #0F172A;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .chat-input-field:focus {
+      outline: none;
+      border-color: #EA580C;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+
+    /* Launcher pill visibility below 460px */
+    @media (max-width: 459px) {
+      .launcher-pill-label {
+        display: none !important;
+      }
+    }
+
+    /* Typing indicator dots */
+    @keyframes typingBounce {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+      }
+      30% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    .typing-dot {
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.32s;
+    }
+
+    /* Gentle Hero Levitation */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    @keyframes floatDelayed {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .hero-float-wrapper {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .hero-pill-float {
+      animation: floatDelayed 5s ease-in-out 0.8s infinite;
+    }
+
+    /* Chat Bubble Pop Entrance */
+    @keyframes bubblePop {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .bubble-animate {
+      animation: bubblePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+    .reveal-delay-4 { transition-delay: 320ms; }
+    .reveal-delay-5 { transition-delay: 400ms; }
+
+    /* Animated SVG Pipeline Flow */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .pipeline-flow-line {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    /* Magnetic-feel CTA Micro-interactions */
+    .btn-cta-lift {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-cta-lift:hover {
+      transform: translateY(-1.5px);
+    }
+    .btn-cta-lift:active {
+      transform: translateY(0px);
+    }
+
+    /* Smooth FAQ Accordion Grid Transition */
+    .faq-content-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-content-grid.is-open {
+      grid-template-rows: 1fr;
+    }
+    .faq-content-inner {
+      overflow: hidden;
+    }
+
+    /* Active Nav Link Indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background-color: #EA580C;
+      border-radius: 999px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s ease;
+    }
+    .nav-link.is-active {
+      color: #0F1F4D;
+      font-weight: 600;
+    }
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .typing-dot,
+      .hero-float-wrapper,
+      .hero-pill-float,
+      .pipeline-flow-line {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .hero-tilt-target {
+        transform: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* Custom subtle scrollbar inside chat body */
+    .chat-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F9FC] text-[#0F172A] selection:bg-[#EA580C] selection:text-white">
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 border-b border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-lg">
+        <span class="w-9 h-9 rounded-[11px] bg-[#0F1F4D] flex items-center justify-center text-white shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </span>
+        <span class="text-[21px] font-bold tracking-tight text-[#0F1F4D]">DropChat</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#64748B]">
+        <a href="#how-it-works" data-nav-target="how-it-works" class="nav-link hover:text-[#0F1F4D] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">How it works</a>
+        <a href="#live-demo" data-nav-target="live-demo" class="nav-link hover:text-[#0F1F4D] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">Live demo</a>
+        <a href="#lead-capture" data-nav-target="lead-capture" class="nav-link hover:text-[#0F1F4D] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">Lead capture</a>
+        <a href="#training" data-nav-target="training" class="nav-link hover:text-[#0F1F4D] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">Training</a>
+        <a href="#pricing" data-nav-target="pricing" class="nav-link hover:text-[#0F1F4D] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">Pricing</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-open-booking class="btn-cta-lift bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[14.5px] px-5 py-2.5 rounded-full shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]">
+          Book a demo
+        </button>
+
+        <!-- Mobile menu toggle -->
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl border border-[#E2E8F0] text-[#0F1F4D] hover:bg-[#F7F9FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+          <svg id="mobile-menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="mobile-menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-[#E2E8F0] px-4 py-4 space-y-2">
+      <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">How it works</a>
+      <a href="#live-demo" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">Live demo</a>
+      <a href="#lead-capture" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">Lead capture</a>
+      <a href="#training" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">Training</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#0F1F4D] hover:bg-[#F7F9FC]">Pricing</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION
+    ====================================================================== -->
+    <section id="hero-section" class="pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-[#0F1F4D] text-[13.5px] font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#EA580C]" aria-hidden="true"></span>
+              AI assistant for small-business websites
+            </div>
+
+            <h1 class="reveal reveal-delay-1 text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#0F1F4D] leading-[1.08] heading-tight">
+              Your website answers questions. Now it books the job.
+            </h1>
+
+            <p class="reveal reveal-delay-2 text-[17px] sm:text-[18px] text-[#64748B] leading-[1.6] max-w-xl">
+              DropChat is a chat assistant trained on your services, prices, hours and policies. It answers visitors instantly, stays strictly on-script, and turns conversations into leads in your inbox.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="reveal reveal-delay-3 flex flex-wrap items-center gap-3.5 pt-1">
+              <button type="button" data-open-booking class="btn-cta-lift bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[16px] px-7 py-3.5 rounded-full shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]">
+                Book a demo
+              </button>
+              <a href="#live-demo" class="btn-cta-lift bg-white hover:bg-[#F7F9FC] text-[#0F1F4D] border-2 border-[#0F1F4D] font-semibold text-[16px] px-7 py-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0F1F4D]">
+                Try it live
+              </a>
+            </div>
+
+            <!-- Three Inline Trust Chips -->
+            <div class="reveal reveal-delay-4 pt-3 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14.5px] font-medium text-[#0F1F4D]">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#E9F9F0] text-[#12A150] flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <span>$0 setup</span>
+              </div>
+              <div class="inline-flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#E9F2FF] text-[#1877F2] flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <span>Live in 7 days</span>
+              </div>
+              <div class="inline-flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span>No new software to learn</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Static Floating Mock of the Chat Window + Launcher Pill with Gentle Levitation & Parallax -->
+          <div id="hero-parallax-stage" class="lg:col-span-6 flex flex-col items-center lg:items-end relative" aria-hidden="true">
+            <div class="hero-float-wrapper relative">
+              <div id="hero-tilt-card" class="hero-tilt-target lg:-rotate-1 transition-transform duration-300 ease-out">
+                <!-- Static Chat Window Component (Focal Card #1) -->
+                <div class="chat-window-shell select-none pointer-events-none">
+                  <!-- Header -->
+                  <div class="bg-[#0F1F4D] p-4 flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-[44px] h-[44px] rounded-full bg-[#EA580C] flex items-center justify-center text-white shrink-0">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-[19px] font-bold text-white leading-tight truncate">ISHA Assistant</div>
+                        <div class="text-[13px] text-white/75 leading-snug truncate">Knows our pricing, terms &amp; privacy pages</div>
+                      </div>
+                    </div>
+                    <div class="text-white/90 p-1 shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Body -->
+                  <div class="bg-[#F7F9FC] p-4 flex-1 flex flex-col gap-3 overflow-hidden">
+                    <!-- Bot welcome -->
+                    <div class="bg-white border border-[#E6EBF2] rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] text-[#0F1F4D] max-w-[92%]">
+                      Hi! I can help with our $0-setup website subscription, pricing, and policies. What would you like to know?
+                    </div>
+                    <!-- User question -->
+                    <div class="bg-[#EA580C] text-white rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] self-end max-w-[85%]">
+                      What's included in the $19.99 plan?
+                    </div>
+                    <!-- Bot grounded reply -->
+                    <div class="bg-white border border-[#E6EBF2] rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] text-[#0F1F4D] max-w-[94%]">
+                      The Starter plan is $19.99/month with a $0 setup fee. It includes up to 10 custom-designed pages, a free domain, hosting, SSL, basic SEO, a contact form, English/Spanish support, and ongoing maintenance.
+                    </div>
+                  </div>
+
+                  <!-- Footer -->
+                  <div class="bg-white px-4 pt-2.5 pb-3 border-t border-[#E9EEF5] shrink-0">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="text-[12.5px] text-[#94A3B8]">Prefer to chat directly?</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E9F9F0] text-[#12A150] text-[12px] font-semibold">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.11L2 22l5.04-1.48A9.94 9.94 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+                          WhatsApp
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E9F2FF] text-[#1877F2] text-[12px] font-semibold">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.15 2 11.26c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.15 10-9.26S17.52 2 12 2zm1 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+                          Messenger
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 border border-[#E2E8F0] rounded-[12px] px-3.5 py-3 text-[14px] text-[#94A3B8] truncate">
+                        Ask about pricing, terms or privacy...
+                      </div>
+                      <div class="w-[50px] h-[50px] rounded-[12px] bg-[#EA580C] flex items-center justify-center text-white shrink-0">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="22" y1="2" x2="11" y2="13" />
+                          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <p class="text-center text-[11.5px] text-[#94A3B8] mt-2 leading-tight">
+                      AI assistant — answers are based on our pricing, terms and privacy pages.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Static Launcher Pill Showcase beside/under hero window -->
+              <div class="hero-pill-float mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-10 flex items-center gap-3">
+                <div class="bg-white text-[#0F1F4D] font-semibold text-[15px] px-5 py-3.5 rounded-full shadow-launcher border border-[#E2E8F0]">
+                  Ask about pricing, terms &amp; privacy
+                </div>
+                <div class="relative w-[56px] h-[56px] rounded-full bg-[#EA580C] flex items-center justify-center text-white shadow-launcher shrink-0">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  <span class="w-[14px] h-[14px] rounded-full bg-[#10B981] ring-[2.5px] ring-white absolute bottom-0.5 right-0.5"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. HOW IT WORKS (Open Horizontal Timeline — Zero Step Boxes)
+    ====================================================================== -->
+    <section id="how-it-works" class="py-20 lg:py-24 bg-white border-y border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-14">
+          <p class="text-[13.5px] font-semibold uppercase tracking-wider text-[#EA580C] mb-2">How it works</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F1F4D] heading-tight">
+            Installed and trained in three steps
+          </h2>
+        </div>
+
+        <!-- Open 3-Column Editorial Timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+          <!-- Step 01 -->
+          <div class="reveal reveal-delay-1 pt-6 border-t-2 border-[#0F1F4D]">
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="text-4xl font-bold tracking-tight text-[#EA580C]">01</span>
+              <span class="text-[12.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">Onboarding</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F1F4D] mb-2.5">We interview you</h3>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              A fixed onboarding questionnaire: business summary, services and pricing, hours and locations, policies and FAQs, contact details.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="reveal reveal-delay-2 pt-6 border-t-2 border-[#E2E8F0]">
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="text-4xl font-bold tracking-tight text-[#0F1F4D]">02</span>
+              <span class="text-[12.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">Indexing</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F1F4D] mb-2.5">We index your site</h3>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              We crawl your key pages and re-index only what changed, so answers stay current.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="reveal reveal-delay-3 pt-6 border-t-2 border-[#E2E8F0]">
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="text-4xl font-bold tracking-tight text-[#0F1F4D]">03</span>
+              <span class="text-[12.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">Launch</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F1F4D] mb-2.5">You embed one script tag</h3>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              Paste one line before <code class="text-[#0F1F4D] font-mono text-[13.5px] bg-[#F7F9FC] px-1.5 py-0.5 rounded border border-[#E2E8F0]">&lt;/body&gt;</code> and the assistant appears. No theme changes, no CMS plugin.
+            </p>
+          </div>
+        </div>
+
+        <!-- Script Snippet Code Block (Focal Interactive Block) -->
+        <div class="reveal reveal-delay-2 mt-12 bg-[#0F1F4D] rounded-[18px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="overflow-x-auto">
+            <div class="text-[12px] font-medium text-white/60 mb-1.5">Example embed snippet</div>
+            <code id="embed-code-snippet" class="font-mono text-[13.5px] sm:text-[14px] text-white whitespace-nowrap">
+              &lt;script src="https://dropchat.ishasystems.com/static/widget.js" data-site-id="dc_xxxxxxxxxxxx" defer&gt;&lt;/script&gt;
+            </code>
+          </div>
+          <button type="button" id="copy-snippet-btn" class="btn-cta-lift self-start sm:self-center shrink-0 inline-flex items-center gap-2 bg-white hover:bg-[#F7F9FC] text-[#0F1F4D] font-semibold text-[14px] px-4 py-2.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copy-snippet-label">Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. WHAT IT DOES (Open 2x3 Editorial Grid with Hairline Separators)
+    ====================================================================== -->
+    <section class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-14">
+          <p class="text-[13.5px] font-semibold uppercase tracking-wider text-[#EA580C] mb-2">Capabilities</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F1F4D] heading-tight">
+            Built for accuracy, lead capture, and control
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+          <!-- Feature 1 -->
+          <div class="reveal reveal-delay-1 pt-6 border-t border-[#E2E8F0]">
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3 class="text-[18px] font-bold text-[#0F1F4D]">Grounded answers only</h3>
+            </div>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              Replies come from your approved content; it will not invent prices or policies.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="reveal reveal-delay-2 pt-6 border-t border-[#E2E8F0]">
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              </div>
+              <h3 class="text-[18px] font-bold text-[#0F1F4D]">Lead capture</h3>
+            </div>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              Collects name, email or phone when a visitor asks for a quote or callback.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="reveal reveal-delay-3 pt-6 border-t border-[#E2E8F0]">
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <h3 class="text-[18px] font-bold text-[#0F1F4D]">Instant handoff</h3>
+            </div>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              Offers WhatsApp and Messenger when a visitor wants a human.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="reveal reveal-delay-1 pt-6 border-t border-[#E2E8F0]">
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3 class="text-[18px] font-bold text-[#0F1F4D]">Domain-locked</h3>
+            </div>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              The widget only runs on domains you allow, so nobody can clone it onto another site.
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="reveal reveal-delay-2 pt-6 border-t border-[#E2E8F0]">
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+              </div>
+              <h3 class="text-[18px] font-bold text-[#0F1F4D]">Usage limits</h3>
+            </div>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              Per-tenant monthly message caps and per-IP rate limiting keep costs predictable.
+            </p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="reveal reveal-delay-3 pt-6 border-t border-[#E2E8F0]">
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3 class="text-[18px] font-bold text-[#0F1F4D]">Bilingual</h3>
+            </div>
+            <p class="text-[15.5px] text-[#64748B] leading-relaxed">
+              Answers in English or Spanish, matching the visitor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. LIVE DEMO SECTION (Dark Navy Band #0F1F4D)
+    ====================================================================== -->
+    <section id="live-demo" class="py-20 lg:py-24 bg-[#0F1F4D] text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white heading-tight">
+            This is the actual widget
+          </h2>
+          <p class="mt-3 text-[17px] text-white/75">
+            The same component that runs on client sites.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left: Interactive Chat Window Mock (Focal Card #2) -->
+          <div class="reveal lg:col-span-6 flex flex-col items-center">
+            <div class="chat-window-shell" role="region" aria-label="Interactive DropChat Demo Widget">
+              <!-- Header -->
+              <div class="bg-[#0F1F4D] p-4 flex items-center justify-between gap-3 shrink-0 border-b border-white/10">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-[44px] h-[44px] rounded-full bg-[#EA580C] flex items-center justify-center text-white shrink-0" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[19px] font-bold text-white leading-tight truncate">ISHA Assistant</div>
+                    <div class="text-[13px] text-white/72 leading-snug truncate">Knows our pricing, terms &amp; privacy pages</div>
+                  </div>
+                </div>
+                <button type="button" id="demo-reset-icon-btn" aria-label="Reset demo conversation" title="Reset conversation" class="text-white/85 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Body (Messages + Suggestion Chips) -->
+              <div id="demo-chat-messages" aria-live="polite" class="bg-[#F7F9FC] p-4 flex-1 flex flex-col gap-3 overflow-y-auto chat-scroll">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Footer -->
+              <div class="bg-white px-4 pt-[10px] pb-[12px] border-t border-[#E9EEF5] shrink-0">
+                <!-- Direct chat handoff row -->
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-[12.5px] text-[#94A3B8]">Prefer to chat directly?</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-handoff="WhatsApp" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E9F9F0] text-[#12A150] hover:brightness-95 text-[12px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12A150]">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.11L2 22l5.04-1.48A9.94 9.94 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+                      WhatsApp
+                    </button>
+                    <button type="button" data-handoff="Messenger" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E9F2FF] text-[#1877F2] hover:brightness-95 text-[12px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2]">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.15 2 11.26c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.15 10-9.26S17.52 2 12 2zm1 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+                      Messenger
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Input Form -->
+                <form id="demo-chat-form" class="flex items-center gap-2">
+                  <label for="demo-chat-input" class="sr-only">Ask about pricing, terms or privacy</label>
+                  <input
+                    id="demo-chat-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Ask about pricing, terms or privacy..."
+                    class="chat-input-field flex-1 min-w-0"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Send message"
+                    class="w-[50px] h-[50px] rounded-[12px] bg-[#EA580C] hover:bg-[#C2410C] text-white flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="22" y1="2" x2="11" y2="13" />
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                  </button>
+                </form>
+
+                <!-- Disclaimer -->
+                <p class="text-center text-[11.5px] text-[#94A3B8] mt-2 leading-tight">
+                  AI assistant — answers are based on our pricing, terms and privacy pages.
+                </p>
+              </div>
+            </div>
+
+            <!-- Three Suggested-Question Chips Below Window (Fill Input) -->
+            <div class="w-full max-w-[392px] mt-4">
+              <div class="text-[12.5px] text-white/70 mb-2 font-medium">Click a prompt to fill the input:</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-fill-prompt="What's included in the $19.99 plan?" class="text-left text-[13px] bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+                  What's included in the $19.99 plan?
+                </button>
+                <button type="button" data-fill-prompt="What happens after 12 months?" class="text-left text-[13px] bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+                  What happens after 12 months?
+                </button>
+                <button type="button" data-fill-prompt="Can I cancel anytime?" class="text-left text-[13px] bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+                  Can I cancel anytime?
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Clean Open Guided Walkthrough (No Nested Boxes) -->
+          <div class="reveal reveal-delay-1 lg:col-span-6 space-y-6 lg:pt-2">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/15">
+              <h3 class="text-2xl font-bold text-white">Try these three moments</h3>
+              <button type="button" id="demo-reset-text-btn" class="text-[13.5px] font-semibold text-[#EA580C] hover:text-orange-400 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+                Reset chat
+              </button>
+            </div>
+
+            <ul class="divide-y divide-white/15">
+              <li class="py-5 first:pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-full bg-[#EA580C] text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div>
+                    <div class="font-semibold text-white text-[17px]">Ask about pricing</div>
+                    <p class="text-[14.5px] text-white/70 mt-1">See how it pulls exact plan inclusions from approved pages.</p>
+                  </div>
+                </div>
+                <button type="button" data-send-prompt="What's included in the $19.99 plan?" class="btn-cta-lift shrink-0 text-[13.5px] font-semibold bg-white text-[#0F1F4D] hover:bg-[#F7F9FC] px-4 py-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+                  Test this &rarr;
+                </button>
+              </li>
+
+              <li class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-full bg-[#EA580C] text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div>
+                    <div class="font-semibold text-white text-[17px]">Ask something it doesn't know — watch it refuse to guess</div>
+                    <p class="text-[14.5px] text-white/70 mt-1">Try asking: "Do you also manage Google Ads?"</p>
+                  </div>
+                </div>
+                <button type="button" data-send-prompt="Do you also manage Google Ads?" class="btn-cta-lift shrink-0 text-[13.5px] font-semibold bg-white text-[#0F1F4D] hover:bg-[#F7F9FC] px-4 py-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+                  Test this &rarr;
+                </button>
+              </li>
+
+              <li class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-full bg-[#EA580C] text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <div>
+                    <div class="font-semibold text-white text-[17px]">Ask for a callback — watch it capture the lead</div>
+                    <p class="text-[14.5px] text-white/70 mt-1">Reply with <code class="text-white bg-white/10 px-1.5 py-0.5 rounded">Yes, sarah@example.com</code> to save a lead.</p>
+                  </div>
+                </div>
+                <button type="button" data-send-prompt="Yes, sarah@example.com" class="btn-cta-lift shrink-0 text-[13.5px] font-semibold bg-white text-[#0F1F4D] hover:bg-[#F7F9FC] px-4 py-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]">
+                  Test this &rarr;
+                </button>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+              <p class="text-[15px] text-white/80">
+                Want to see this trained on your own services and pricing?
+              </p>
+              <button type="button" data-open-booking class="btn-cta-lift bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[14.5px] px-6 py-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                Book a demo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. LEAD CAPTURE SECTION
+    ====================================================================== -->
+    <section id="lead-capture" class="py-20 lg:py-24 bg-white border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-12">
+          <p class="text-[13.5px] font-semibold uppercase tracking-wider text-[#EA580C] mb-2">Lead capture</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F1F4D] heading-tight">
+            Every conversation ends in your inbox
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left: Mock Admin "Lead captures" Table Card (Focal Card #3) -->
+          <div class="reveal lg:col-span-7 bg-[#F7F9FC] border border-[#E2E8F0] rounded-[18px] overflow-hidden shadow-card">
+            <div class="bg-white px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+                <span class="font-bold text-[15.5px] text-[#0F1F4D]">Lead captures</span>
+              </div>
+              <span id="lead-table-badge" class="text-[12.5px] font-medium text-[#64748B] bg-[#F7F9FC] border border-[#E2E8F0] px-2.5 py-0.5 rounded-full">
+                Admin log · 3 recent
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#E2E8F0] bg-[#F7F9FC] text-[12px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th scope="col" class="py-3 px-4">Visitor</th>
+                    <th scope="col" class="py-3 px-4">Contact</th>
+                    <th scope="col" class="py-3 px-4">What they asked</th>
+                    <th scope="col" class="py-3 px-4 whitespace-nowrap">When</th>
+                  </tr>
+                </thead>
+                <tbody id="lead-captures-tbody" class="divide-y divide-[#E2E8F0] bg-white text-[14px]">
+                  <tr>
+                    <td class="py-3.5 px-4 font-semibold text-[#0F1F4D] whitespace-nowrap">Sarah M.</td>
+                    <td class="py-3.5 px-4 text-[#0F172A] whitespace-nowrap">sarah.m@example.com</td>
+                    <td class="py-3.5 px-4 text-[#64748B]">Asked for a quote on a 10-page site, wants a call this week</td>
+                    <td class="py-3.5 px-4 text-[#94A3B8] whitespace-nowrap">2 min ago</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-semibold text-[#0F1F4D] whitespace-nowrap">Website Visitor</td>
+                    <td class="py-3.5 px-4 text-[#0F172A] whitespace-nowrap">(404) 702-0806</td>
+                    <td class="py-3.5 px-4 text-[#64748B]">Wants to know if email hosting is included in the $19.99 plan</td>
+                    <td class="py-3.5 px-4 text-[#94A3B8] whitespace-nowrap">14 min ago</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-semibold text-[#0F1F4D] whitespace-nowrap">Daniel Ortiz</td>
+                    <td class="py-3.5 px-4 text-[#0F172A] whitespace-nowrap">d.ortiz@example.com</td>
+                    <td class="py-3.5 px-4 text-[#64748B]">Needs a site for a landscaping business, asked about timeline</td>
+                    <td class="py-3.5 px-4 text-[#94A3B8] whitespace-nowrap">1 hr ago</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Open Explanation Copy + Clean Left-Accent Email Alert Preview -->
+          <div class="reveal reveal-delay-1 lg:col-span-5 space-y-6">
+            <p class="text-[16.5px] text-[#64748B] leading-[1.65]">
+              When a visitor shows intent, the assistant asks for a name and email or phone, then saves it. You get an email notification and a permanent record in the admin. Nothing is lost if they close the tab.
+            </p>
+
+            <!-- Notification Email Mock (Clean left-accent strip rather than heavy card) -->
+            <div class="pl-5 border-l-4 border-[#EA580C] py-1">
+              <div class="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>Instant email alert</span>
+              </div>
+              <div class="text-[15.5px] font-bold text-[#0F1F4D] pb-3 border-b border-[#E2E8F0]">
+                [DropChat Lead] New inquiry on Mavi Collision Center
+              </div>
+              <dl class="mt-3 space-y-2 text-[14px]">
+                <div class="flex gap-2">
+                  <dt class="font-semibold text-[#0F1F4D] w-20 shrink-0">Name:</dt>
+                  <dd class="text-[#0F172A]">Carlos Rivera</dd>
+                </div>
+                <div class="flex gap-2">
+                  <dt class="font-semibold text-[#0F1F4D] w-20 shrink-0">Contact:</dt>
+                  <dd class="text-[#0F172A]">(770) 555-0194</dd>
+                </div>
+                <div class="flex gap-2">
+                  <dt class="font-semibold text-[#0F1F4D] w-20 shrink-0">Summary:</dt>
+                  <dd class="text-[#64748B]">Asked about bumper repair estimate turnaround and insurance claims; requested a morning callback.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. HOW WE TRAIN IT (Open Checklist + Animated SVG Flow Pipeline)
+    ====================================================================== -->
+    <section id="training" class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-14">
+          <p class="text-[13.5px] font-semibold uppercase tracking-wider text-[#EA580C] mb-2">Knowledge grounding</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F1F4D] heading-tight">
+            Trained on your business, not the internet
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Left: Open Checklist with Fine Hairline Dividers (No Outer Box) -->
+          <div class="reveal lg:col-span-6">
+            <h3 class="text-xl font-bold text-[#0F1F4D] mb-4">What we collect</h3>
+            <ul class="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+              <li class="py-4 flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-[#E9F9F0] text-[#12A150] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="text-[15.5px] leading-snug">
+                  <strong class="font-semibold text-[#0F1F4D]">Business summary</strong>
+                  <span class="text-[#64748B]"> — what you do and who you serve</span>
+                </div>
+              </li>
+
+              <li class="py-4 flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-[#E9F9F0] text-[#12A150] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="text-[15.5px] leading-snug">
+                  <strong class="font-semibold text-[#0F1F4D]">Services and pricing</strong>
+                  <span class="text-[#64748B]"> — every plan, price, and what is NOT included</span>
+                </div>
+              </li>
+
+              <li class="py-4 flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-[#E9F9F0] text-[#12A150] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="text-[15.5px] leading-snug">
+                  <strong class="font-semibold text-[#0F1F4D]">Hours and locations</strong>
+                  <span class="text-[#64748B]"> — service area, hours, response times</span>
+                </div>
+              </li>
+
+              <li class="py-4 flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-[#E9F9F0] text-[#12A150] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="text-[15.5px] leading-snug">
+                  <strong class="font-semibold text-[#0F1F4D]">Policies and FAQs</strong>
+                  <span class="text-[#64748B]"> — refunds, cancellation, ownership, warranties</span>
+                </div>
+              </li>
+
+              <li class="py-4 flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-[#E9F9F0] text-[#12A150] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="text-[15.5px] leading-snug">
+                  <strong class="font-semibold text-[#0F1F4D]">Contact details</strong>
+                  <span class="text-[#64748B]"> — phone, support email, booking links</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Sleek Unboxed Animated SVG/CSS Data-Flow Pipeline Diagram -->
+          <div class="reveal reveal-delay-1 lg:col-span-6">
+            <h3 class="text-xl font-bold text-[#0F1F4D] mb-6">How your content becomes an answer</h3>
+
+            <div class="flex flex-col items-center" role="img" aria-label="Diagram: Your website pages plus Onboarding answers flow into Chunking, then Vector index, then Answer grounded in your content.">
+              <!-- Top Inputs Row -->
+              <div class="w-full grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
+                <div class="sm:col-span-5 bg-white border-2 border-[#0F1F4D] rounded-[14px] px-4 py-3.5 text-center shadow-sm">
+                  <div class="text-[14px] font-bold text-[#0F1F4D]">Your website pages</div>
+                  <div class="text-[12px] text-[#64748B] mt-0.5">Pricing, services, terms</div>
+                </div>
+                <div class="sm:col-span-1 text-center font-bold text-[18px] text-[#0F1F4D]">+</div>
+                <div class="sm:col-span-5 bg-white border-2 border-[#0F1F4D] rounded-[14px] px-4 py-3.5 text-center shadow-sm">
+                  <div class="text-[14px] font-bold text-[#0F1F4D]">Onboarding answers</div>
+                  <div class="text-[12px] text-[#64748B] mt-0.5">Your 5-part checklist</div>
+                </div>
+              </div>
+
+              <!-- Animated Connector 1 (Merging Y-flow SVG with traveling pulse) -->
+              <svg class="w-full max-w-[340px] h-11 overflow-visible" viewBox="0 0 340 44" fill="none" aria-hidden="true">
+                <path id="pipe-left" d="M 75 0 L 75 18 Q 75 22 79 22 L 166 22 Q 170 22 170 26 L 170 40" stroke="#CBD5E1" stroke-width="2" />
+                <path id="pipe-right" d="M 265 0 L 265 18 Q 265 22 261 22 L 174 22 Q 170 22 170 26 L 170 40" stroke="#CBD5E1" stroke-width="2" />
+                <path d="M 75 0 L 75 18 Q 75 22 79 22 L 166 22 Q 170 22 170 26 L 170 40" stroke="#EA580C" stroke-width="2" class="pipeline-flow-line" />
+                <path d="M 265 0 L 265 18 Q 265 22 261 22 L 174 22 Q 170 22 170 26 L 170 40" stroke="#EA580C" stroke-width="2" class="pipeline-flow-line" />
+                <polygon points="165,36 175,36 170,43" fill="#EA580C" />
+              </svg>
+
+              <!-- Chunking Node -->
+              <div class="w-full sm:w-4/5 bg-white border border-[#CBD5E1] rounded-[14px] px-5 py-3 text-center">
+                <div class="text-[14.5px] font-bold text-[#0F1F4D]">Chunking</div>
+                <div class="text-[12px] text-[#64748B]">Split into clean, verifiable facts</div>
+              </div>
+
+              <!-- Animated Connector 2 -->
+              <svg class="w-10 h-9 overflow-visible" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+                <line x1="20" y1="0" x2="20" y2="30" stroke="#CBD5E1" stroke-width="2" />
+                <line x1="20" y1="0" x2="20" y2="30" stroke="#EA580C" stroke-width="2" class="pipeline-flow-line" />
+                <polygon points="15,28 25,28 20,35" fill="#EA580C" />
+              </svg>
+
+              <!-- Vector Index Node -->
+              <div class="w-full sm:w-4/5 bg-white border border-[#CBD5E1] rounded-[14px] px-5 py-3 text-center">
+                <div class="text-[14.5px] font-bold text-[#0F1F4D]">Vector index</div>
+                <div class="text-[12px] text-[#64748B]">Isolated per client site</div>
+              </div>
+
+              <!-- Animated Connector 3 -->
+              <svg class="w-10 h-9 overflow-visible" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+                <line x1="20" y1="0" x2="20" y2="30" stroke="#CBD5E1" stroke-width="2" />
+                <line x1="20" y1="0" x2="20" y2="30" stroke="#EA580C" stroke-width="2" class="pipeline-flow-line" />
+                <polygon points="15,28 25,28 20,35" fill="#EA580C" />
+              </svg>
+
+              <!-- Output Node -->
+              <div class="w-full bg-[#0F1F4D] text-white rounded-[14px] px-5 py-4 text-center shadow-sm">
+                <div class="text-[15px] font-bold">Answer grounded in your content</div>
+                <div class="text-[12.5px] text-white/75 mt-0.5">Strict retrieval — zero outside guessing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Callout Banner Below (Clean left-accent bar rather than boxed container) -->
+        <div class="reveal mt-12 pl-5 sm:pl-6 py-2 border-l-4 border-[#EA580C] flex items-start sm:items-center gap-4">
+          <div class="w-9 h-9 rounded-full bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <p class="text-[16.5px] sm:text-[17.5px] font-semibold text-[#0F1F4D] leading-snug">
+            If the answer isn't in your content, the assistant says so and offers a callback. It never guesses a price.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CONVERSATION FLOW (Open Horizontal Narrative — No Step Boxes)
+    ====================================================================== -->
+    <section class="py-20 lg:py-24 bg-white border-y border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-14">
+          <p class="text-[13.5px] font-semibold uppercase tracking-wider text-[#EA580C] mb-2">Conversation flow</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F1F4D] heading-tight">
+            How it asks for contact details
+          </h2>
+        </div>
+
+        <!-- Open 3-Step Progression with Floating Chat Bubbles Directly on Canvas -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
+          <!-- Step 1 -->
+          <div class="reveal reveal-delay-1 flex flex-col justify-between pt-5 border-t border-[#E2E8F0]">
+            <div>
+              <div class="flex items-center justify-between text-[12.5px] font-bold uppercase tracking-wider text-[#64748B] mb-5">
+                <span>Step 1 · Visitor asks</span>
+                <span class="text-[#EA580C]">01</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="bg-[#EA580C] text-white rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] self-end max-w-[92%] shadow-sm">
+                  Do you do 10-page sites, and what's the cost?
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 text-[13.5px] text-[#64748B]">
+              Visitor signals clear service &amp; pricing intent.
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal reveal-delay-2 flex flex-col justify-between pt-5 border-t border-[#E2E8F0]">
+            <div>
+              <div class="flex items-center justify-between text-[12.5px] font-bold uppercase tracking-wider text-[#64748B] mb-5">
+                <span>Step 2 · Assistant answers first</span>
+                <span class="text-[#0F1F4D]">02</span>
+              </div>
+              <div class="bg-[#F7F9FC] border border-[#E6EBF2] rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] text-[#0F1F4D]">
+                Yes — our Starter plan includes up to 10 custom pages at $19.99/month with $0 setup. Would you like someone to call you about this?
+              </div>
+            </div>
+            <div class="mt-6 text-[13.5px] text-[#64748B]">
+              Gives the real answer before asking for anything.
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal reveal-delay-3 flex flex-col justify-between pt-5 border-t border-[#E2E8F0]">
+            <div>
+              <div class="flex items-center justify-between text-[12.5px] font-bold uppercase tracking-wider text-[#64748B] mb-5">
+                <span>Step 3 · Collects &amp; confirms</span>
+                <span class="text-[#12A150]">03</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="bg-[#F7F9FC] border border-[#E6EBF2] rounded-[16px] px-4 py-3 text-[14.5px] leading-[1.5] text-[#0F1F4D]">
+                  Great — what's the best email or phone number for you?
+                </div>
+                <div class="bg-[#F7F9FC] border border-[#E6EBF2] rounded-[16px] px-4 py-3 text-[14.5px] leading-[1.5] text-[#0F1F4D]">
+                  Thanks! I've passed your details to the team. They'll reach out shortly.
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 text-[13.5px] text-[#64748B]">
+              Lead saved to admin and emailed immediately.
+            </div>
+          </div>
+        </div>
+
+        <p class="reveal mt-10 text-center text-[15px] font-medium text-[#64748B]">
+          It only asks after intent is shown — never as an opening line.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. PRICING / CTA (Focal Pricing Cards #4 & #5)
+    ====================================================================== -->
+    <section id="pricing" class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <p class="text-[13.5px] font-semibold uppercase tracking-wider text-[#EA580C] mb-2">Pricing</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F1F4D] heading-tight">
+            Simple plans, bundled with your website
+          </h2>
+          <p class="mt-3 text-[15.5px] font-medium text-[#0F1F4D] bg-white border border-[#E2E8F0] inline-block px-4 py-1.5 rounded-full">
+            Ask us how DropChat is bundled with your website plan
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <!-- Starter Card -->
+          <div class="reveal reveal-delay-1 bg-white border border-[#E2E8F0] rounded-[18px] p-8 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="text-[14px] font-semibold text-[#64748B] mb-1">Website + Assistant Bundle</div>
+              <h3 class="text-2xl font-bold text-[#0F1F4D]">Starter — $19.99/mo</h3>
+              <p class="text-[14.5px] text-[#64748B] mt-2">
+                For local businesses that want a fast website and an on-script chat assistant with $0 setup.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-[15px] text-[#0F172A]">
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Up to 10 custom-designed pages</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Free domain, hosting, SSL &amp; maintenance</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>English &amp; Spanish support</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Ask us how DropChat is bundled with your website plan</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <button type="button" data-open-booking data-plan="Starter — $19.99/mo" class="btn-cta-lift w-full bg-white hover:bg-[#F7F9FC] text-[#0F1F4D] border-2 border-[#0F1F4D] font-semibold text-[15.5px] py-3 px-6 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F1F4D]">
+                Book a demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Business & App Pro Card -->
+          <div class="reveal reveal-delay-2 bg-white border-2 border-[#0F1F4D] rounded-[18px] p-8 shadow-card flex flex-col justify-between relative">
+            <span class="absolute -top-3.5 right-6 bg-[#0F1F4D] text-white text-[12px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+              Full Suite
+            </span>
+            <div>
+              <div class="text-[14px] font-semibold text-[#EA580C] mb-1">Expanded Website + Assistant Bundle</div>
+              <h3 class="text-2xl font-bold text-[#0F1F4D]">Business &amp; App Pro — $29.99/mo</h3>
+              <p class="text-[14.5px] text-[#64748B] mt-2">
+                For growing businesses needing larger page counts, custom workflows, and priority updates.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-[15px] text-[#0F172A]">
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Everything in Starter, plus expanded pages</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Multi-domain allowlisting &amp; higher monthly caps</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>WhatsApp &amp; Messenger direct handoff buttons</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="text-[#12A150] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Ask us how DropChat is bundled with your website plan</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <button type="button" data-open-booking data-plan="Business & App Pro — $29.99/mo" class="btn-cta-lift w-full bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[15.5px] py-3.5 px-6 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]">
+                Book a demo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wide CTA Band -->
+        <div class="reveal mt-14 bg-[#0F1F4D] rounded-[18px] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left">
+            <h3 class="text-2xl sm:text-3xl font-bold text-white heading-tight">
+              See it on your own site
+            </h3>
+            <p class="mt-2 text-[16px] text-white/75">
+              We'll walk through how DropChat answers your customers' exact questions.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+            <button type="button" data-open-booking class="btn-cta-lift bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[16px] px-8 py-3.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              Book a demo
+            </button>
+            <span class="text-[14px] font-medium text-white/80">
+              Free 15-minute call
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         10. FAQ (Borderless Hairline-Separated Accordion, 6 Items)
+    ====================================================================== -->
+    <section id="faq" class="py-20 lg:py-24 bg-white border-t border-[#E2E8F0]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center mb-12">
+          <p class="text-[13.5px] font-semibold uppercase tracking-wider text-[#EA580C] mb-2">FAQ</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F1F4D] heading-tight">
+            Common questions
+          </h2>
+        </div>
+
+        <div class="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]" id="faq-accordion">
+          <!-- Item 1 -->
+          <div class="faq-item">
+            <h3>
+              <button type="button" aria-expanded="true" class="faq-toggle w-full flex items-center justify-between gap-4 py-5 text-left font-bold text-[17.5px] text-[#0F1F4D] hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+                <span>Does it replace my contact form?</span>
+                <svg class="faq-chevron rotate-180 transition-transform duration-200 shrink-0 text-[#0F1F4D]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content-grid is-open">
+              <div class="faq-content-inner">
+                <p class="pb-5 text-[15.5px] text-[#64748B] leading-relaxed">
+                  No — it captures leads and hands off to a human. Your existing contact form stays right where it is while DropChat handles visitors who prefer quick answers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item">
+            <h3>
+              <button type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 py-5 text-left font-bold text-[17.5px] text-[#0F1F4D] hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+                <span>What if it doesn't know an answer?</span>
+                <svg class="faq-chevron transition-transform duration-200 shrink-0 text-[#0F1F4D]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content-grid">
+              <div class="faq-content-inner">
+                <p class="pb-5 text-[15.5px] text-[#64748B] leading-relaxed">
+                  It says so and offers a callback; it never invents details. If a question isn't covered in your approved pages or onboarding answers, it asks for the visitor's contact info so your team can follow up.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item">
+            <h3>
+              <button type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 py-5 text-left font-bold text-[17.5px] text-[#0F1F4D] hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+                <span>Do I need to install anything?</span>
+                <svg class="faq-chevron transition-transform duration-200 shrink-0 text-[#0F1F4D]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content-grid">
+              <div class="faq-content-inner">
+                <p class="pb-5 text-[15.5px] text-[#64748B] leading-relaxed">
+                  One script tag. Paste a single <code class="text-[#0F1F4D] font-mono text-[13.5px] bg-[#F7F9FC] px-1.5 py-0.5 rounded border border-[#E2E8F0]">&lt;script&gt;</code> line before <code class="text-[#0F1F4D] font-mono text-[13.5px] bg-[#F7F9FC] px-1.5 py-0.5 rounded border border-[#E2E8F0]">&lt;/body&gt;</code> — or if Isha Systems hosts your site, we add it for you.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item">
+            <h3>
+              <button type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 py-5 text-left font-bold text-[17.5px] text-[#0F1F4D] hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+                <span>Which languages?</span>
+                <svg class="faq-chevron transition-transform duration-200 shrink-0 text-[#0F1F4D]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content-grid">
+              <div class="faq-content-inner">
+                <p class="pb-5 text-[15.5px] text-[#64748B] leading-relaxed">
+                  English and Spanish, matching the visitor. If a visitor types in Spanish, DropChat replies naturally in Spanish using your business facts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="faq-item">
+            <h3>
+              <button type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 py-5 text-left font-bold text-[17.5px] text-[#0F1F4D] hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+                <span>Where do leads go?</span>
+                <svg class="faq-chevron transition-transform duration-200 shrink-0 text-[#0F1F4D]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content-grid">
+              <div class="faq-content-inner">
+                <p class="pb-5 text-[15.5px] text-[#64748B] leading-relaxed">
+                  Your inbox plus a record in the admin. Every captured lead triggers an immediate email notification with the visitor's contact info and summary.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="faq-item">
+            <h3>
+              <button type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 py-5 text-left font-bold text-[17.5px] text-[#0F1F4D] hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+                <span>Can it run on more than one domain?</span>
+                <svg class="faq-chevron transition-transform duration-200 shrink-0 text-[#0F1F4D]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content-grid">
+              <div class="faq-content-inner">
+                <p class="pb-5 text-[15.5px] text-[#64748B] leading-relaxed">
+                  Yes — you allowlist the domains per client. Any unauthorized domain attempting to load your widget ID is blocked automatically.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       11. FOOTER
+  ====================================================================== -->
+  <footer class="bg-white border-t border-[#E2E8F0] py-12 pb-28 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#E2E8F0]">
+        <div>
+          <a href="#" class="inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-lg">
+            <span class="w-8 h-8 rounded-[10px] bg-[#0F1F4D] flex items-center justify-center text-white" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </span>
+            <span class="text-[20px] font-bold tracking-tight text-[#0F1F4D]">DropChat</span>
+          </a>
+          <p class="mt-2.5 text-[14.5px] text-[#64748B]">
+            DropChat by Isha Systems LLC — an AI website assistant for small businesses.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-[14.5px] font-medium text-[#0F1F4D]">
+          <button type="button" data-open-booking class="hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">Contact</button>
+          <button type="button" data-legal="privacy" class="hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">Privacy Policy</button>
+          <button type="button" data-legal="terms" class="hover:text-[#EA580C] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">Terms of Service</button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12.5px] text-[#94A3B8]">
+        <p>AI assistant — answers are based on each client's published pricing, terms and privacy pages.</p>
+        <p>&copy; <span id="footer-year">2026</span> Isha Systems LLC. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FIXED BOTTOM-RIGHT CLOSED LAUNCHER (Exact Specs)
+  ====================================================================== -->
+  <div class="fixed bottom-5 right-4 sm:right-6 z-40 flex items-center gap-3">
+    <button
+      type="button"
+      id="floating-launcher-btn"
+      aria-label="Open live chat demo"
+      class="flex items-center gap-3 group focus:outline-none"
+    >
+      <span class="launcher-pill-label bg-white text-[#0F1F4D] text-[17px] font-semibold px-[26px] py-[17px] rounded-full shadow-launcher border border-[#E2E8F0] group-hover:border-[#0F1F4D]/30 transition">
+        Ask about pricing, terms &amp; privacy
+      </span>
+      <span class="relative w-[62px] h-[62px] rounded-full bg-[#EA580C] group-hover:bg-[#C2410C] text-white flex items-center justify-center shadow-launcher transition-colors shrink-0 group-focus-visible:ring-2 group-focus-visible:ring-offset-2 group-focus-visible:ring-[#EA580C]">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span class="w-[15px] h-[15px] rounded-full bg-[#10B981] ring-[2.5px] ring-white absolute bottom-0.5 right-0.5" aria-hidden="true"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       LEAD CAPTURED CORNER TOAST
+  ====================================================================== -->
+  <div
+    id="lead-captured-toast"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-24 right-4 sm:right-6 z-50"
+  >
+    <a
+      href="#lead-capture"
+      id="lead-toast-link"
+      class="inline-flex items-center gap-2.5 bg-[#0F1F4D] hover:bg-[#1B3170] text-white text-[14px] font-semibold px-4 py-3 rounded-full shadow-widget border border-white/15 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+      <span>Lead captured &rarr; see Lead captures</span>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       SIMULATED "BOOK A DEMO" MODAL
+  ====================================================================== -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    class="hidden fixed inset-0 z-50 bg-[#0F1F4D]/60 flex items-center justify-center p-4"
+  >
+    <div class="bg-white border border-[#E2E8F0] rounded-[18px] max-w-md w-full p-6 sm:p-8 shadow-widget relative">
+      <button
+        type="button"
+        id="close-booking-modal"
+        aria-label="Close booking dialog"
+        class="absolute top-4 right-4 p-2 rounded-full text-[#64748B] hover:text-[#0F1F4D] hover:bg-[#F7F9FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div id="booking-form-view">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF7ED] text-[#EA580C] text-[12.5px] font-semibold mb-3">
+          Free 15-minute call
+        </div>
+        <h2 id="booking-modal-title" class="text-2xl font-bold text-[#0F1F4D] heading-tight">
+          Book a DropChat demo
+        </h2>
+        <p class="text-[14.5px] text-[#64748B] mt-1.5">
+          We'll show you how DropChat answers questions using your own website pages and pricing.
+        </p>
+
+        <form id="booking-form" class="mt-5 space-y-4">
+          <div>
+            <label for="booking-name" class="block text-[13.5px] font-semibold text-[#0F1F4D] mb-1">Your name</label>
+            <input id="booking-name" type="text" required placeholder="Alex Morgan" class="chat-input-field w-full" />
+          </div>
+          <div>
+            <label for="booking-email" class="block text-[13.5px] font-semibold text-[#0F1F4D] mb-1">Work email or phone</label>
+            <input id="booking-email" type="text" required placeholder="alex@yourbusiness.com" class="chat-input-field w-full" />
+          </div>
+          <div>
+            <label for="booking-site" class="block text-[13.5px] font-semibold text-[#0F1F4D] mb-1">Website URL (optional)</label>
+            <input id="booking-site" type="text" placeholder="https://yourbusiness.com" class="chat-input-field w-full" />
+          </div>
+          <input type="hidden" id="booking-plan-input" value="" />
+
+          <button type="submit" class="w-full bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-[15.5px] py-3.5 px-6 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]">
+            Request 15-minute demo
+          </button>
+        </form>
+      </div>
+
+      <div id="booking-success-view" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-[#E9F9F0] text-[#12A150] flex items-center justify-center mx-auto" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-[#0F1F4D]">Demo request received</h3>
+        <p class="text-[15px] text-[#64748B]" id="booking-success-msg">
+          Thanks! Isha Systems will email you shortly to confirm a 15-minute walkthrough.
+        </p>
+        <button type="button" id="close-booking-done" class="bg-[#0F1F4D] hover:bg-[#1B3170] text-white font-semibold text-[14.5px] px-6 py-2.5 rounded-full transition-colors">
+          Back to page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LEGAL / HANDOFF INFO DIALOG (No alert() used anywhere)
+  ====================================================================== -->
+  <div
+    id="info-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="info-modal-title"
+    class="hidden fixed inset-0 z-50 bg-[#0F1F4D]/60 flex items-center justify-center p-4"
+  >
+    <div class="bg-white border border-[#E2E8F0] rounded-[18px] max-w-md w-full p-6 sm:p-7 shadow-widget relative">
+      <button
+        type="button"
+        id="close-info-modal"
+        aria-label="Close dialog"
+        class="absolute top-4 right-4 p-2 rounded-full text-[#64748B] hover:text-[#0F1F4D] hover:bg-[#F7F9FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <h3 id="info-modal-title" class="text-xl font-bold text-[#0F1F4D] pr-8">Notice</h3>
+      <p id="info-modal-body" class="mt-3 text-[15px] text-[#64748B] leading-relaxed"></p>
+      <div class="mt-6 flex justify-end">
+        <button type="button" id="info-modal-ok" class="bg-[#0F1F4D] hover:bg-[#1B3170] text-white font-semibold text-[14px] px-5 py-2.5 rounded-full transition-colors">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CLIENT-SIDE SIMULATION SCRIPT (Zero Backend)
+  ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year cleanly
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // -------------------------------------------------------------------
+      // 3. FAQ Accessible Accordion (Smooth Grid Height Transition)
+      // -------------------------------------------------------------------
+      document.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const item = btn.closest('.faq-item');
+          const grid = item ? item.querySelector('.faq-content-grid') : null;
+          const chevron = btn.querySelector('.faq-chevron');
+
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (grid) grid.classList.toggle('is-open', !expanded);
+          if (chevron) chevron.classList.toggle('rotate-180', !expanded);
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 3b. Scroll Reveal & Active Nav Highlighting (IntersectionObserver)
+      // -------------------------------------------------------------------
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Active navigation link spy
+      const navLinks = document.querySelectorAll('[data-nav-target]');
+      const trackedSections = ['how-it-works', 'live-demo', 'lead-capture', 'training', 'pricing']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const activeId = entry.target.id;
+                navLinks.forEach((link) => {
+                  link.classList.toggle('is-active', link.getAttribute('data-nav-target') === activeId);
+                });
+              }
+            });
+          },
+          { rootMargin: '-30% 0px -55% 0px' }
+        );
+        trackedSections.forEach((sec) => navObserver.observe(sec));
+      }
+
+      // Subtle Interactive Parallax Tilt on Hero Widget
+      const heroStage = document.getElementById('hero-parallax-stage');
+      const heroTiltCard = document.getElementById('hero-tilt-card');
+      if (!prefersReducedMotion && heroStage && heroTiltCard) {
+        heroStage.addEventListener('mousemove', (e) => {
+          const rect = heroStage.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width - 0.5;
+          const relY = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = relX * 7;
+          const rotateX = -relY * 7;
+          heroTiltCard.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) rotate(-1deg)`;
+        });
+        heroStage.addEventListener('mouseleave', () => {
+          heroTiltCard.style.transform = '';
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 4. Interactive Scripted Chat Demo Simulation
+      // -------------------------------------------------------------------
+      const messagesContainer = document.getElementById('demo-chat-messages');
+      const chatForm = document.getElementById('demo-chat-form');
+      const chatInput = document.getElementById('demo-chat-input');
+      const leadToast = document.getElementById('lead-captured-toast');
+      const leadTbody = document.getElementById('lead-captures-tbody');
+      const leadTableBadge = document.getElementById('lead-table-badge');
+
+      const INITIAL_BOT_GREETING =
+        'Hi! I can help with our $0-setup website subscription, pricing, and policies. What would you like to know?';
+
+      const SUGGESTION_CHIPS = [
+        "What's included in the $19.99 plan?",
+        'What happens after 12 months?',
+        'Can I cancel anytime?'
+      ];
+
+      let isTyping = false;
+      let awaitingLeadContact = false;
+      let leadAlreadyCaptured = false;
+      let lastQuestionBeforeLead = 'Asked about Google Ads management';
+
+      function scrollChatToBottom() {
+        if (messagesContainer) {
+          messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+      }
+
+      function createBotBubble(text) {
+        const div = document.createElement('div');
+        div.className =
+          'bubble-animate bg-white border border-[#E6EBF2] rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] text-[#0F1F4D] max-w-[93%] self-start';
+        div.textContent = text;
+        return div;
+      }
+
+      function createUserBubble(text) {
+        const div = document.createElement('div');
+        div.className =
+          'bubble-animate bg-[#EA580C] text-white rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] max-w-[85%] self-end';
+        div.textContent = text;
+        return div;
+      }
+
+      function createUserBubble(text) {
+        const div = document.createElement('div');
+        div.className =
+          'bg-[#EA580C] text-white rounded-[16px] px-4 py-3.5 text-[15px] leading-[1.55] max-w-[85%] self-end';
+        div.textContent = text;
+        return div;
+      }
+
+      function createTypingBubble() {
+        const div = document.createElement('div');
+        div.id = 'demo-typing-indicator';
+        div.setAttribute('aria-label', 'Assistant is typing');
+        div.className =
+          'bg-white border border-[#E6EBF2] rounded-[16px] px-4 py-3.5 self-start inline-flex items-center gap-1.5';
+        div.innerHTML =
+          '<span class="typing-dot w-2 h-2 rounded-full bg-[#0F1F4D]"></span>' +
+          '<span class="typing-dot w-2 h-2 rounded-full bg-[#0F1F4D]"></span>' +
+          '<span class="typing-dot w-2 h-2 rounded-full bg-[#0F1F4D]"></span>';
+        return div;
+      }
+
+      function renderInitialState() {
+        if (!messagesContainer) return;
+        messagesContainer.innerHTML = '';
+        awaitingLeadContact = false;
+        isTyping = false;
+
+        messagesContainer.appendChild(createBotBubble(INITIAL_BOT_GREETING));
+
+        const chipsWrap = document.createElement('div');
+        chipsWrap.id = 'demo-initial-chips';
+        chipsWrap.className = 'flex flex-col gap-2 mt-1';
+
+        SUGGESTION_CHIPS.forEach((chipText) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'w-full bg-white hover:bg-[#F7F9FC] border border-[#E2E8F0] hover:border-[#0F1F4D]/30 rounded-[14px] px-4 py-3.5 text-[15px] font-medium text-[#0F1F4D] text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]';
+          btn.textContent = chipText;
+          btn.addEventListener('click', () => {
+            handleUserMessage(chipText);
+          });
+          chipsWrap.appendChild(btn);
+        });
+
+        messagesContainer.appendChild(chipsWrap);
+        scrollChatToBottom();
+      }
+
+      function recordLeadInAdminMock(rawContactText) {
+        if (leadToast) {
+          leadToast.classList.remove('hidden');
+        }
+        if (leadAlreadyCaptured || !leadTbody) return;
+        leadAlreadyCaptured = true;
+
+        // Extract email or phone cleanly
+        const emailMatch = rawContactText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+        const phoneMatch = rawContactText.match(/(\+?\d[\d\s().-]{7,}\d)/);
+        const extractedContact = emailMatch
+          ? emailMatch[0]
+          : phoneMatch
+          ? phoneMatch[0].trim()
+          : rawContactText.trim();
+
+        const visitorName =
+          extractedContact.toLowerCase().startsWith('sarah@') ? 'Sarah (Live Demo)' : 'Live Demo Visitor';
+
+        const tr = document.createElement('tr');
+        tr.className = 'bg-[#FFF7ED]/70';
+        tr.innerHTML =
+          '<td class="py-3.5 px-4 font-semibold text-[#0F1F4D] whitespace-nowrap">' +
+          escapeHtml(visitorName) +
+          '</td>' +
+          '<td class="py-3.5 px-4 text-[#0F172A] whitespace-nowrap">' +
+          escapeHtml(extractedContact) +
+          '</td>' +
+          '<td class="py-3.5 px-4 text-[#64748B]">' +
+          escapeHtml(lastQuestionBeforeLead) +
+          '</td>' +
+          '<td class="py-3.5 px-4 text-[#EA580C] font-semibold whitespace-nowrap">Just now</td>';
+
+        leadTbody.insertBefore(tr, leadTbody.firstChild);
+        if (leadTableBadge) {
+          leadTableBadge.textContent = 'Admin log · 4 recent';
+        }
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function resolveBotResponse(userText) {
+        const lower = userText.toLowerCase().trim();
+        const hasEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(userText);
+        const hasPhone = /\d{3}[-.\s)]*\d{3}[-.\s]*\d{4}/.test(userText);
+
+        // 3) Contact details provided
+        if (hasEmail || hasPhone || (awaitingLeadContact && lower.startsWith('yes'))) {
+          awaitingLeadContact = false;
+          return {
+            text: "Thanks! I've passed your details to the team and someone will reach out shortly.",
+            capturedLead: true
+          };
+        }
+
+        // 1) $19.99 plan
+        if (lower.includes('19.99') || lower.includes('starter') || lower.includes('included')) {
+          awaitingLeadContact = false;
+          return {
+            text: 'The Starter plan is $19.99/month with a $0 setup fee. It includes up to 10 custom-designed pages, a free domain, hosting, SSL, basic SEO, a contact form, English/Spanish support, and ongoing maintenance.',
+            capturedLead: false
+          };
+        }
+
+        // 12 months question
+        if (lower.includes('12 months') || lower.includes('after 12')) {
+          awaitingLeadContact = false;
+          return {
+            text: 'After 12 months, your subscription continues month-to-month at the same $19.99/mo rate with hosting, SSL, and maintenance included — or you can request a full site buyout/export.',
+            capturedLead: false
+          };
+        }
+
+        // Cancel anytime question
+        if (lower.includes('cancel')) {
+          awaitingLeadContact = false;
+          return {
+            text: "Yes, you can cancel anytime with 14 days' notice before your next billing date. There are no long-term lock-in contracts or cancellation fees.",
+            capturedLead: false
+          };
+        }
+
+        // Spanish greeting / question
+        if (lower.includes('hola') || lower.includes('precio') || lower.includes('español')) {
+          awaitingLeadContact = false;
+          return {
+            text: '¡Hola! El plan Starter cuesta $19.99/mes con $0 de instalación e incluye hasta 10 páginas personalizadas, dominio gratis, hosting, SSL y soporte en inglés y español. ¿Te gustaría que alguien te contacte?',
+            capturedLead: false
+          };
+        }
+
+        // 2) Unknown question / Google Ads / out of scope -> refuse to guess & offer callback
+        lastQuestionBeforeLead = 'Asked: "' + userText.slice(0, 65) + '"';
+        awaitingLeadContact = true;
+        return {
+          text: "I don't have that exact detail. I can have the team follow up with you — would you like to leave a name and email or phone number?",
+          capturedLead: false
+        };
+      }
+
+      function handleUserMessage(rawText) {
+        const text = rawText.trim();
+        if (!text || isTyping || !messagesContainer) return;
+
+        // Remove initial chips once conversation starts
+        const initialChips = document.getElementById('demo-initial-chips');
+        if (initialChips) initialChips.remove();
+
+        messagesContainer.appendChild(createUserBubble(text));
+        scrollChatToBottom();
+
+        isTyping = true;
+        const typingEl = createTypingBubble();
+        messagesContainer.appendChild(typingEl);
+        scrollChatToBottom();
+
+        const delay = prefersReducedMotion ? 150 : 900;
+
+        setTimeout(() => {
+          const existingTyping = document.getElementById('demo-typing-indicator');
+          if (existingTyping) existingTyping.remove();
+
+          const reply = resolveBotResponse(text);
+          messagesContainer.appendChild(createBotBubble(reply.text));
+          isTyping = false;
+          scrollChatToBottom();
+
+          if (reply.capturedLead) {
+            recordLeadInAdminMock(text);
+          }
+        }, delay);
+      }
+
+      if (chatForm && chatInput) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = chatInput.value;
+          if (!val.trim()) return;
+          chatInput.value = '';
+          handleUserMessage(val);
+        });
+      }
+
+      // Chips below the window fill the input and focus it
+      document.querySelectorAll('[data-fill-prompt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prompt = btn.getAttribute('data-fill-prompt') || '';
+          if (chatInput) {
+            chatInput.value = prompt;
+            chatInput.focus();
+          }
+        });
+      });
+
+      // Right-column "Test this ->" buttons send the scenario directly
+      document.querySelectorAll('[data-send-prompt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prompt = btn.getAttribute('data-send-prompt') || '';
+          handleUserMessage(prompt);
+        });
+      });
+
+      // Reset buttons
+      ['demo-reset-icon-btn', 'demo-reset-text-btn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            renderInitialState();
+            if (chatInput) chatInput.value = '';
+          });
+        }
+      });
+
+      // Floating bottom-right launcher scrolls smoothly to Live Demo and focuses input
+      const floatingLauncherBtn = document.getElementById('floating-launcher-btn');
+      const liveDemoSection = document.getElementById('live-demo');
+      if (floatingLauncherBtn && liveDemoSection) {
+        floatingLauncherBtn.addEventListener('click', () => {
+          liveDemoSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          setTimeout(() => {
+            if (chatInput) chatInput.focus({ preventScroll: true });
+          }, 450);
+        });
+      }
+
+      // Initialize demo chat state on load
+      renderInitialState();
+
+      // -------------------------------------------------------------------
+      // 5. Accessible Modals (Book a Demo + Legal / Handoff Notices)
+      // -------------------------------------------------------------------
+      const bookingModal = document.getElementById('booking-modal');
+      const bookingFormView = document.getElementById('booking-form-view');
+      const bookingSuccessView = document.getElementById('booking-success-view');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingPlanInput = document.getElementById('booking-plan-input');
+      const bookingSuccessMsg = document.getElementById('booking-success-msg');
+
+      let lastFocusedEl = null;
+
+      function openBookingModal(planName) {
+        if (!bookingModal) return;
+        lastFocusedEl = document.activeElement;
+        if (bookingPlanInput) bookingPlanInput.value = planName || '';
+        if (bookingFormView) bookingFormView.classList.remove('hidden');
+        if (bookingSuccessView) bookingSuccessView.classList.add('hidden');
+        bookingModal.classList.remove('hidden');
+        const nameField = document.getElementById('booking-name');
+        if (nameField) nameField.focus();
+      }
+
+      function closeBookingModal() {
+        if (!bookingModal) return;
+        bookingModal.classList.add('hidden');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const plan = btn.getAttribute('data-plan') || '';
+          openBookingModal(plan);
+        });
+      });
+
+      ['close-booking-modal', 'close-booking-done'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', closeBookingModal);
+      });
+
+      if (bookingModal) {
+        bookingModal.addEventListener('click', (e) => {
+          if (e.target === bookingModal) closeBookingModal();
+        });
+      }
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('booking-name').value || '').trim();
+          const email = (document.getElementById('booking-email').value || '').trim();
+          const plan = bookingPlanInput ? bookingPlanInput.value : '';
+
+          if (bookingSuccessMsg) {
+            bookingSuccessMsg.textContent =
+              'Thanks' +
+              (name ? ', ' + name : '') +
+              '! Isha Systems will reach out to ' +
+              email +
+              (plan ? ' regarding ' + plan : '') +
+              ' to confirm a 15-minute demo call.';
+          }
+
+          bookingFormView.classList.add('hidden');
+          bookingSuccessView.classList.remove('hidden');
+          bookingForm.reset();
+        });
+      }
+
+      // Info Modal (for WhatsApp/Messenger handoff preview & Privacy/Terms links)
+      const infoModal = document.getElementById('info-modal');
+      const infoModalTitle = document.getElementById('info-modal-title');
+      const infoModalBody = document.getElementById('info-modal-body');
+
+      function openInfoModal(title, body) {
+        if (!infoModal) return;
+        lastFocusedEl = document.activeElement;
+        infoModalTitle.textContent = title;
+        infoModalBody.textContent = body;
+        infoModal.classList.remove('hidden');
+        const okBtn = document.getElementById('info-modal-ok');
+        if (okBtn) okBtn.focus();
+      }
+
+      function closeInfoModal() {
+        if (!infoModal) return;
+        infoModal.classList.add('hidden');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-handoff]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const channel = btn.getAttribute('data-handoff');
+          openInfoModal(
+            channel + ' Direct Handoff',
+            'On a live client site, clicking ' +
+              channel +
+              ' opens your business ' +
+              channel +
+              ' thread directly so visitors who prefer a human can message your team right away.'
+          );
+        });
+      });
+
+      document.querySelectorAll('[data-legal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-legal');
+          if (type === 'privacy') {
+            openInfoModal(
+              'Privacy Policy — DropChat by Isha Systems LLC',
+              'DropChat processes visitor questions solely to return grounded answers from each business client’s approved content and to deliver requested callback leads to that business.'
+            );
+          } else {
+            openInfoModal(
+              'Terms of Service — DropChat by Isha Systems LLC',
+              'DropChat is provided as a domain-locked website assistant with configurable monthly message caps and per-IP rate limiting. Answers are strictly grounded in client-approved website and onboarding content.'
+            );
+          }
+        });
+      });
+
+      ['close-info-modal', 'info-modal-ok'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', closeInfoModal);
+      });
+
+      if (infoModal) {
+        infoModal.addEventListener('click', (e) => {
+          if (e.target === infoModal) closeInfoModal();
+        });
+      }
+
+      // Close modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (bookingModal && !bookingModal.classList.contains('hidden')) closeBookingModal();
+          if (infoModal && !infoModal.classList.contains('hidden')) closeInfoModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
