@@ -31,6 +31,37 @@ class Tenant(models.Model):
       default="Hi there! How can I help you with our products or services today?",
   )
 
+  widget_title = models.CharField(
+      max_length=100,
+      blank=True,
+      help_text="Header title (defaults to the business name)",
+  )
+  widget_subtitle = models.CharField(
+      max_length=160,
+      blank=True,
+      help_text="Small line under the title (e.g. what the assistant knows)",
+  )
+  widget_header_color = models.CharField(
+      max_length=7,
+      default="#0F1F4D",
+      help_text="Header background hex color",
+  )
+  widget_suggestions = models.TextField(
+      blank=True,
+      help_text="Suggested questions, one per line. Hidden once chat starts.",
+  )
+  widget_disclaimer = models.CharField(
+      max_length=200,
+      blank=True,
+      help_text="Small note under the input box",
+  )
+  whatsapp_url = models.URLField(
+      blank=True, help_text="Optional WhatsApp handoff link"
+  )
+  messenger_url = models.URLField(
+      blank=True, help_text="Optional Facebook Messenger handoff link"
+  )
+
   business_summary = models.TextField(
       blank=True, help_text="What the business does and who it serves"
   )

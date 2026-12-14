@@ -39,6 +39,20 @@ class TenantAdmin(admin.ModelAdmin):
       ),
       ("Widget Appearance", {"fields": ("primary_color", "welcome_message")}),
       (
+          "Widget Header & Handoff",
+          {
+              "fields": (
+                  "widget_title",
+                  "widget_subtitle",
+                  "widget_header_color",
+                  "widget_suggestions",
+                  "widget_disclaimer",
+                  "whatsapp_url",
+                  "messenger_url",
+              )
+          },
+      ),
+      (
           "Fixed Onboarding Questionnaire",
           {
               "fields": (

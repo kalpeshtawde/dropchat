@@ -70,6 +70,17 @@ def widget_config(request, site_id: str):
       "name": tenant.name,
       "primaryColor": tenant.primary_color,
       "welcomeMessage": tenant.welcome_message,
+      "title": tenant.widget_title or tenant.name,
+      "subtitle": tenant.widget_subtitle,
+      "headerColor": tenant.widget_header_color or tenant.primary_color,
+      "suggestions": [
+          line.strip()
+          for line in tenant.widget_suggestions.splitlines()
+          if line.strip()
+      ],
+      "disclaimer": tenant.widget_disclaimer,
+      "whatsappUrl": tenant.whatsapp_url,
+      "messengerUrl": tenant.messenger_url,
   }
   return _cors_response(JsonResponse(data), request)
 
