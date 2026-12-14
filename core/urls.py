@@ -1,0 +1,16 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.demo_page, name="demo_page"),
+    path(
+        "api/v1/widget/<str:site_id>/config/",
+        views.widget_config,
+        name="widget_config",
+    ),
+    path(
+        "api/v1/widget/<str:site_id>/chat/",
+        views.chat_endpoint,
+        name="chat_endpoint",
+    ),
+]
