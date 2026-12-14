@@ -61,6 +61,16 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Floating launcher steps aside while the hero mock is on screen */
+    #floating-launcher {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #floating-launcher.hero-hidden {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+    }
+
     h1, h2, h3, .heading-tight {
       letter-spacing: -0.02em;
     }
@@ -386,7 +396,7 @@
                 <span class="w-6 h-6 rounded-full bg-[#E9F2FF] text-[#1877F2] flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </span>
-                <span>Live in 7 days</span>
+                <span>Live in 24 hours</span>
               </div>
               <div class="inline-flex items-center gap-2">
                 <span class="w-6 h-6 rounded-full bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0" aria-hidden="true">
@@ -476,7 +486,7 @@
               </div>
 
               <!-- Static Launcher Pill Showcase beside/under hero window -->
-              <div class="hero-pill-float mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-10 flex items-center gap-3">
+              <div class="hero-pill-float mt-4 flex items-center gap-3">
                 <div class="bg-white text-[#0F1F4D] font-semibold text-[15px] px-5 py-3.5 rounded-full shadow-launcher border border-[#E2E8F0]">
                   Ask about pricing, terms &amp; privacy
                 </div>
@@ -1414,7 +1424,7 @@
   <!-- =====================================================================
        FIXED BOTTOM-RIGHT CLOSED LAUNCHER (Exact Specs)
   ====================================================================== -->
-  <div class="fixed bottom-5 right-4 sm:right-6 z-40 flex items-center gap-3">
+  <div id="floating-launcher" class="fixed bottom-5 right-4 sm:right-6 z-40 flex items-center gap-3">
     <button
       type="button"
       id="floating-launcher-btn"
@@ -2069,6 +2079,22 @@
         infoModal.addEventListener('click', (e) => {
           if (e.target === infoModal) closeInfoModal();
         });
+      }
+
+      // Hide the floating launcher while the hero mock is visible, so it does
+      // not overlap the chat window showcase.
+      const floatingLauncher = document.getElementById('floating-launcher');
+      const heroSection = document.getElementById('hero-section');
+      if (floatingLauncher && heroSection && 'IntersectionObserver' in window) {
+        const heroObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              floatingLauncher.classList.toggle('hero-hidden', entry.isIntersecting);
+            });
+          },
+          { threshold: 0.15 }
+        );
+        heroObserver.observe(heroSection);
       }
 
       // Close modals on Escape key
