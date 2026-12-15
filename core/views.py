@@ -1,10 +1,11 @@
 import json
+import mimetypes
 from pathlib import Path
 from urllib.parse import urlparse
 from django.conf import settings
 from django.core.cache import cache
 from django.db.models import F
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
@@ -154,6 +155,16 @@ def chat_endpoint(request, site_id: str):
 def landing_page(request):
   path = Path(settings.BASE_DIR) / "site" / "index.html"
   return HttpResponse(path.read_text(encoding="utf-8"))
+
+
+@require_GET
+def site_asset(request, path):
+  base = (Path(settings.BASE_DIR) / "site" / "assets").resolve()
+  target = (base / path).resolve()
+  if not target.is_relative_to(base) or not target.is_file():
+    raise Http404("Asset not found")
+  content_type, _ = mimetypes.guess_type(str(target))
+  return HttpResponse(target.read_bytes(), content_type=content_type)
 
 
 @require_GET
