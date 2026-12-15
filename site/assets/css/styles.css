@@ -239,3 +239,24 @@ h1, h2, h3, .heading-tight {
   background: #CBD5E1;
   border-radius: 999px;
 }
+
+/* Contact form fields */
+.contact-field {
+  width: 100%;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0F172A;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.contact-field::placeholder {
+  color: #94A3B8;
+}
+.contact-field:focus {
+  outline: none;
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}

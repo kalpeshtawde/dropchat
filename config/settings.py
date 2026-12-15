@@ -101,3 +101,10 @@ EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL", "DropChat <noreply@ishasystems.com>"
 )
+
+CONTACT_TO_EMAIL = os.getenv("CONTACT_TO_EMAIL", "support@ishasystems.com")
+
+# Local development without SMTP credentials: print emails to the console
+# instead of failing the contact form.
+if DEBUG and not EMAIL_HOST_USER:
+  EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

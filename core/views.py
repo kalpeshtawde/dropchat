@@ -1,17 +1,21 @@
 import json
+import logging
 import mimetypes
 from pathlib import Path
 from urllib.parse import urlparse
 from django.conf import settings
 from django.core.cache import cache
+from django.core.mail import send_mail
 from django.db.models import F
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_POST
 from .models import Tenant
 from .services import generate_chat_reply
+
+logger = logging.getLogger(__name__)
 
 
 def _extract_request_host(request) -> str:
@@ -149,6 +153,68 @@ def chat_endpoint(request, site_id: str):
   )
 
   return _cors_response(JsonResponse({"reply": reply_text}), request)
+
+
+@csrf_exempt
+@require_POST
+def contact_endpoint(request):
+  try:
+    payload = json.loads(request.body.decode("utf-8"))
+  except (json.JSONDecodeError, UnicodeDecodeError):
+    return JsonResponse({"error": "Invalid payload"}, status=400)
+
+  name = str(payload.get("name", "")).strip()[:150]
+  email = str(payload.get("email", "")).strip()[:254]
+  business = str(payload.get("business", "")).strip()[:150]
+  phone = str(payload.get("phone", "")).strip()[:50]
+  message = str(payload.get("message", "")).strip()[:4000]
+  honeypot = str(payload.get("company_website", "")).strip()
+
+  if honeypot:
+    return JsonResponse({"ok": True})
+
+  if not name or not message or "@" not in email:
+    return JsonResponse(
+        {"error": "Please add your name, a valid email and a message."},
+        status=400,
+    )
+
+  ip = request.META.get("HTTP_X_FORWARDED_FOR", "").split(",")[0].strip()
+  ip = ip or request.META.get("REMOTE_ADDR", "")
+  cache_key = f"contact-rate:{ip}"
+  sent = cache.get(cache_key, 0)
+  if sent >= 5:
+    return JsonResponse(
+        {"error": "Too many messages from this address. Please email us."},
+        status=429,
+    )
+  cache.set(cache_key, sent + 1, timeout=3600)
+
+  body = (
+      "New DropChat enquiry\n\n"
+      f"Name: {name}\n"
+      f"Email: {email}\n"
+      f"Business: {business or '-'}\n"
+      f"Phone: {phone or '-'}\n\n"
+      f"Message:\n{message}\n"
+  )
+
+  try:
+    send_mail(
+        subject=f"[DropChat] New enquiry from {name}",
+        message=body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[settings.CONTACT_TO_EMAIL],
+        fail_silently=False,
+    )
+  except Exception:
+    logger.exception("Contact form email failed")
+    return JsonResponse(
+        {"error": "Could not send right now. Please email us directly."},
+        status=502,
+    )
+
+  return JsonResponse({"ok": True})
 
 
 @require_GET

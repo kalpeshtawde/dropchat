@@ -389,74 +389,76 @@
   renderInitialState();
 
   // -------------------------------------------------------------------
-  // 5. Accessible Modals (Book a Demo + Legal / Handoff Notices)
+  // 5. Contact — CTAs scroll to the form; the form posts to Django
   // -------------------------------------------------------------------
-  const bookingModal = document.getElementById('booking-modal');
-  const bookingFormView = document.getElementById('booking-form-view');
-  const bookingSuccessView = document.getElementById('booking-success-view');
-  const bookingForm = document.getElementById('booking-form');
-  const bookingPlanInput = document.getElementById('booking-plan-input');
-  const bookingSuccessMsg = document.getElementById('booking-success-msg');
-
   let lastFocusedEl = null;
-
-  function openBookingModal(planName) {
-    if (!bookingModal) return;
-    lastFocusedEl = document.activeElement;
-    if (bookingPlanInput) bookingPlanInput.value = planName || '';
-    if (bookingFormView) bookingFormView.classList.remove('hidden');
-    if (bookingSuccessView) bookingSuccessView.classList.add('hidden');
-    bookingModal.classList.remove('hidden');
-    const nameField = document.getElementById('booking-name');
-    if (nameField) nameField.focus();
-  }
-
-  function closeBookingModal() {
-    if (!bookingModal) return;
-    bookingModal.classList.add('hidden');
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-    }
-  }
 
   document.querySelectorAll('[data-open-booking]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const plan = btn.getAttribute('data-plan') || '';
-      openBookingModal(plan);
+      const target = document.getElementById('contact');
+      if (target) {
+        target.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+      const nameField = document.getElementById('contact-name');
+      if (nameField) {
+        setTimeout(() => nameField.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 450);
+      }
     });
   });
 
-  ['close-booking-modal', 'close-booking-done'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('click', closeBookingModal);
-  });
+  const contactForm = document.getElementById('contact-form');
+  const contactStatus = document.getElementById('contact-status');
+  const contactSubmit = document.getElementById('contact-submit');
 
-  if (bookingModal) {
-    bookingModal.addEventListener('click', (e) => {
-      if (e.target === bookingModal) closeBookingModal();
-    });
+  function setContactStatus(text, kind) {
+    if (!contactStatus) return;
+    contactStatus.textContent = text;
+    contactStatus.className =
+      'text-[13.5px] ' +
+      (kind === 'ok'
+        ? 'text-[#12A150] font-medium'
+        : kind === 'err'
+          ? 'text-[#DC2626] font-medium'
+          : 'text-[#64748B]');
   }
 
-  if (bookingForm) {
-    bookingForm.addEventListener('submit', (e) => {
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = (document.getElementById('booking-name').value || '').trim();
-      const email = (document.getElementById('booking-email').value || '').trim();
-      const plan = bookingPlanInput ? bookingPlanInput.value : '';
+      const data = Object.fromEntries(new FormData(contactForm).entries());
 
-      if (bookingSuccessMsg) {
-        bookingSuccessMsg.textContent =
-          'Thanks' +
-          (name ? ', ' + name : '') +
-          '! Isha Systems will reach out to ' +
-          email +
-          (plan ? ' regarding ' + plan : '') +
-          ' to confirm a 15-minute demo call.';
+      if (!data.name || !data.email || !data.message) {
+        setContactStatus('Please add your name, email and a short message.', 'err');
+        return;
       }
 
-      bookingFormView.classList.add('hidden');
-      bookingSuccessView.classList.remove('hidden');
-      bookingForm.reset();
+      if (contactSubmit) contactSubmit.disabled = true;
+      setContactStatus('Sending…', 'muted');
+
+      try {
+        const res = await fetch('/api/v1/contact/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || 'Request failed');
+        contactForm.reset();
+        setContactStatus(
+          'Thanks — your message is on its way. We usually reply within one business day.',
+          'ok'
+        );
+      } catch (err) {
+        setContactStatus(
+          'Sorry, that did not send. Email us at support@ishasystems.com instead.',
+          'err'
+        );
+      } finally {
+        if (contactSubmit) contactSubmit.disabled = false;
+      }
     });
   }
 
@@ -544,7 +546,6 @@
   // Close modals on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (bookingModal && !bookingModal.classList.contains('hidden')) closeBookingModal();
       if (infoModal && !infoModal.classList.contains('hidden')) closeInfoModal();
     }
   });
