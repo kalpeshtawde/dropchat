@@ -33,6 +33,13 @@ open http://localhost:8005/preview   # widget demo page
 files in, rebuild after editing HTML/CSS/JS. For CSS-only iteration you can also
 open `site/index.html` directly in a browser (it is fully static).
 
+## Cache busting
+
+The stylesheet and scripts are requested with a `?v=` query. nginx serves
+`/assets/` with `expires 1h`, so **bump the version in `index.html` whenever
+you change a CSS or JS file** and redeploy — otherwise returning visitors keep
+the old file for up to an hour.
+
 ## Deploying
 
 Prod serves the HTML with nginx and the assets from disk:
