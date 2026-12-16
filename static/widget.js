@@ -122,6 +122,10 @@
           padding: 16px 16px 16px 18px;
           display: flex; align-items: center; gap: 12px;
         }
+        .dc-header.dc-compact { padding: 11px 14px; gap: 10px; }
+        .dc-header.dc-compact .dc-avatar { width: 34px; height: 34px; }
+        .dc-header.dc-compact .dc-avatar svg { width: 18px; height: 18px; }
+        .dc-header.dc-compact .dc-title { font-size: 17px; }
         .dc-avatar {
           flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
           background: ${primary}; color: #fff;
@@ -218,7 +222,7 @@
       </style>
 
       <div class="dc-window" id="dcWindow" role="dialog" aria-label="${esc(config.title)}">
-        <div class="dc-header">
+        <div class="dc-header${config.subtitle ? "" : " dc-compact"}">
           <div class="dc-avatar">${ICON_CHAT}</div>
           <div class="dc-headtext">
             <div class="dc-title">${esc(config.title)}</div>
