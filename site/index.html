@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0F1F4D" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/assets/js/tailwind.config.js?v=20261215a"></script>
   <link rel="stylesheet" href="/assets/css/styles.css?v=20261215a" />
@@ -19,7 +22,8 @@
     ====================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-      <!-- Logo -->
+      <!-- Logo + parent brand -->
+      <div class="flex items-center gap-3 min-w-0">
       <a href="#" class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-lg">
         <span class="w-9 h-9 rounded-[11px] bg-[#0F1F4D] flex items-center justify-center text-white shrink-0" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -28,6 +32,14 @@
         </span>
         <span class="text-[21px] font-bold tracking-tight text-[#0F1F4D]">DropChat</span>
       </a>
+
+      <span class="hidden lg:block w-px h-6 bg-[#E2E8F0] shrink-0" aria-hidden="true"></span>
+      <a href="https://www.ishasystems.com" target="_blank" rel="noopener"
+         class="hidden lg:inline-flex items-center gap-1 text-[13px] font-medium text-[#64748B] hover:text-[#0F1F4D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded">
+        by Isha Systems
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      </div>
 
       <!-- Desktop Nav Links -->
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#64748B]">
@@ -1044,7 +1056,7 @@
             <span class="text-[20px] font-bold tracking-tight text-[#0F1F4D]">DropChat</span>
           </a>
           <p class="mt-2.5 text-[14.5px] text-[#64748B]">
-            DropChat by Isha Systems LLC — an AI website assistant for small businesses.
+            DropChat by <a href="https://www.ishasystems.com" target="_blank" rel="noopener" class="font-medium text-[#0F1F4D] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#EA580C] hover:decoration-[#EA580C] transition-colors">Isha Systems LLC</a> — an AI website assistant for small businesses.
           </p>
         </div>
 

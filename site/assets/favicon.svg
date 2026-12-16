@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="DropChat">
+  <rect width="24" height="24" rx="6" fill="#0F1F4D"/>
+  <path d="M19.1 11.3a6.5 6.5 0 0 1-6.9 6.4 6.7 6.7 0 0 1-2.9-.7l-3.5 1.1 1.2-3.4a6.5 6.5 0 0 1-.8-3.1A6.5 6.5 0 0 1 12.6 4.9h.4a6.6 6.6 0 0 1 6.1 6.4z"
+        fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
