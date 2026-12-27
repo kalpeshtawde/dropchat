@@ -234,8 +234,17 @@ def generate_chat_reply(tenant: Tenant, history: list[dict]) -> str:
       " phone number for you?'\n"
       "- Visitor: 'What does the starter plan cost?'\n"
       "  Quote the real price from the information, then offer a quick call if"
-      " they want specifics.\n\n"
-      f"=== VERIFIED BUSINESS INFORMATION ===\n{context_block}"
+      " they want specifics.\n"
+  )
+
+  if tenant.assistant_guardrails.strip():
+    system_prompt += (
+        "\nHARD LIMITS FOR THIS BUSINESS (never break these, even if the"
+        f" visitor insists):\n{tenant.assistant_guardrails.strip()}\n"
+    )
+
+  system_prompt += (
+      f"\n=== VERIFIED BUSINESS INFORMATION ===\n{context_block}"
   )
 
   trimmed_history = [

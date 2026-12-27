@@ -66,6 +66,10 @@ class TenantAdmin(admin.ModelAdmin):
           },
       ),
       (
+          "Assistant Guardrails",
+          {"fields": ("assistant_guardrails",)},
+      ),
+      (
           "Usage & Limits",
           {
               "fields": (

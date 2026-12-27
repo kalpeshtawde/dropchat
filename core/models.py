@@ -82,6 +82,13 @@ class Tenant(models.Model):
   contact_details = models.TextField(
       blank=True, help_text="Public phone, support email, booking links"
   )
+  assistant_guardrails = models.TextField(
+      blank=True,
+      help_text=(
+          "Per-tenant limits the assistant must never break (refunds, pricing,"
+          " claims). Sent to the model as hard rules."
+      ),
+  )
 
   lead_notification_email = models.EmailField(
       help_text="Email where captured visitor leads are sent"
